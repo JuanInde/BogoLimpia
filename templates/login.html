@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BogoLimpia — Inicia sesión</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+<body>
+  <div class="auth-layout">
+    <section class="auth-hero">
+      <div class="brand-mark">BogoLimpia</div>
+      <div>
+        <small>UNA BOGOTÁ MÁS LIMPIA COMIENZA CONTIGO</small>
+        <h1>Pequeñas acciones, grandes cambios.</h1>
+        <p>Identifica, reporta y consulta puntos críticos de residuos en tu comunidad.</p>
+        <div class="auth-steps">
+          <div><span>01</span> Reporta</div>
+          <div><span>02</span> Haz seguimiento</div>
+          <div><span>03</span> Construye comunidad</div>
+        </div>
+      </div>
+      <small>Una ciudad más limpia empieza en el barrio.</small>
+    </section>
+
+    <section class="auth-form-side">
+      <div class="auth-card">
+        <small>BIENVENIDO A BOGOLIMPIA</small>
+        <h2 id="auth-title">{{ 'Crear cuenta ciudadana' if modo == 'registro' else 'Inicia sesión' }}</h2>
+
+        {% if error %}
+          <div class="alert-error">{{ error }}</div>
+        {% endif %}
+
+        <form id="form-login" action="{{ url_for('login') }}" method="POST" style="{{ 'display:none;' if modo == 'registro' else '' }}">
+          <label>
+            Correo electrónico
+            <input type="email" name="correo" placeholder="correo@ejemplo.com" required />
+          </label>
+          <label>
+            Contraseña
+            <input type="password" name="password" placeholder="Mínimo 8 caracteres" required />
+          </label>
+          <button type="submit" class="btn-primary full-width">Ingresar</button>
+        </form>
+
+        <form id="form-registro" action="{{ url_for('registro') }}" method="POST" style="{{ '' if modo == 'registro' else 'display:none;' }}">
+          <label>
+            Nombre completo
+            <input type="text" name="nombre" placeholder="Tu nombre" required />
+          </label>
+          <label>
+            Correo electrónico
+            <input type="email" name="correo" placeholder="correo@ejemplo.com" required />
+          </label>
+          <label>
+            Contraseña
+            <input type="password" name="password" placeholder="Mínimo 8 caracteres" minlength="8" required />
+          </label>
+          <button type="submit" class="btn-primary full-width">Registrarme</button>
+        </form>
+
+        <p class="switch-auth">
+          <span id="switch-text">{{ '¿Ya tienes una cuenta?' if modo == 'registro' else '¿No tienes una cuenta?' }}</span>
+          <button type="button" class="btn-secondary" onclick="alternarFormularioAuth()">
+            <span id="switch-btn-label">{{ 'Inicia sesión' if modo == 'registro' else 'Regístrate' }}</span>
+          </button>
+        </p>
+
+        <div class="demo-box">
+          <strong>Accesos de demostración</strong>
+          <p>Administrador: <code>admin@bogolimpia.test</code> / <code>Admin123*</code></p>
+          <p>Ciudadano: <code>maria@bogolimpia.test</code> / <code>Ciudadano123*</code></p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    let enRegistro = {{ 'true' if modo == 'registro' else 'false' }};
+    function alternarFormularioAuth() {
+      enRegistro = !enRegistro;
+      document.getElementById('form-login').style.display = enRegistro ? 'none' : 'block';
+      document.getElementById('form-registro').style.display = enRegistro ? 'block' : 'none';
+      document.getElementById('auth-title').textContent = enRegistro ? 'Crear cuenta ciudadana' : 'Inicia sesión';
+      document.getElementById('switch-text').textContent = enRegistro ? '¿Ya tienes una cuenta?' : '¿No tienes una cuenta?';
+      document.getElementById('switch-btn-label').textContent = enRegistro ? 'Inicia sesión' : 'Regístrate';
+    }
+  </script>
+</body>
+</html>
