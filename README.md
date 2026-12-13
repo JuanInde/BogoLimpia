@@ -1,6 +1,6 @@
-# BogoLimpia — Plataforma Web de Reporte y Seguimiento de Puntos Críticos de Residuos en Bogotá (Python POO)
+# BogoLimpia — Plataforma Web de Reporte y Seguimiento de Puntos Críticos de Residuos en Bogotá (Python)
 
-Prototipo funcional implementado en **Python 3** bajo el paradigma de **Programación Orientada a Objetos (POO)** para el registro ciudadano, visualización geográfica y seguimiento administrativo de puntos críticos de acumulación de residuos en Bogotá D.C.
+Prototipo funcional implementado en **Python 3** bajo **Programación Orientada a Objetos (POO)** para el registro ciudadano, visualización geográfica y seguimiento administrativo de puntos críticos de acumulación de residuos en Bogotá D.C.
 
 ## Arquitectura Orientada a Objetos
 
